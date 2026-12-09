@@ -1,0 +1,28 @@
+{
+  "name": "cad-simplified",
+  "version": "1.0.0",
+  "description": "CAD Simplified - floor-plan editor with a 3D viewer and GLB mesh export",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs && node scripts/e2e-walls.mjs && node scripts/e2e-foundations.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "private": true,
+  "type": "module"
+}

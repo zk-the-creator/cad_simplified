@@ -1,0 +1,81 @@
+/* What the tools draw over the viewport: the canvas cursor (the arrow, for every tool), the cursor badge
+   beside it, and for a wall's components the Wall Tool's Openings and Fixtures modes (Alt), their markers on
+   the face, and the mode's icon on the toolbar. (Everything else is in style.css.) */
+
+/* ---------- the Wall Tool's mode ---------- */
+/* The toolbar button shows the mode's icon in place of its own: an opening, or the fixture a click will place. */
+.tool .tool-mode-icon { display: grid; place-items: center; width: 100%; height: 100%; grid-area: 1 / 1; }
+.tool .tool-mode-icon[hidden] { display: none; }
+.tool .tool-mode-icon svg { width: 100%; height: 100%; }
+body.wall-mode-openings .tool[data-tool="wall"] > svg,
+body.wall-mode-fixtures .tool[data-tool="wall"] > svg { display: none; }
+/* a small mark on the button's corner says the tool is in one of its Alt modes */
+body.wall-mode-openings .tool[data-tool="wall"]::after,
+body.wall-mode-fixtures .tool[data-tool="wall"]::after {
+  content: "Alt"; position: absolute; right: -5px; bottom: -5px; padding: 0 3px; border-radius: 4px;
+  background: #fff; border: 1px solid #1741a6; color: #1741a6; font-size: 8px; font-weight: 700; line-height: 11px; letter-spacing: .02em;
+}
+/* The view label sits in the middle of the part of the viewport the inspector does not cover, and never runs
+   under it. --covered is how much of the right side the inspector takes (its width + margin; 0 in Free View,
+   where it is not shown): main.ts measures it. */
+#view-label { left: calc((100% - var(--covered, 0px)) / 2); max-width: calc(100% - var(--covered, 0px) - 24px); overflow: hidden; text-overflow: ellipsis; }
+#view-label .wall-mode-label { margin-left: 10px; padding-left: 10px; border-left: 1px solid currentColor; font-weight: 600; }
+
+/* ---------- cursors ---------- */
+/* Every tool uses the Selector's cursor: the ordinary arrow, never a crosshair or a square. What a tool
+   does is said by the cursor badge beside the arrow (below) while the pointer is over nothing the tool can
+   act on, and by the tool's own markers (the snap dot, the green boxes, the opening's square) when it is.
+   (!important: style.css and any tool-specific rule must not bring a crosshair back over the drawing.) */
+#viewport canvas { cursor: default !important; }
+
+/* ---------- the cursor badge (tools/cursorBadge.ts) ---------- */
+/* A small icon above and to the right of the arrow: the Move Tool's arrows, the Wall Tool's brick wall,
+   scissors or fixture, the Foundation Tool's slab with its type number. It never takes the pointer. */
+.cursor-badge {
+  position: absolute; width: 24px; height: 24px; padding: 1px; box-sizing: border-box; pointer-events: none; /* a 20 px icon */
+  border: 1px solid rgba(23, 65, 166, .55); border-radius: 6px; background: rgba(255, 255, 255, .92); color: #1741a6;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, .22);
+}
+.cursor-badge[hidden] { display: none; }
+.cursor-badge svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- markers on the wall's face ---------- */
+.face-marker { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; }
+/* Openings: a square where the corner will go. It grows a little on a major grid line, more where two cross. */
+.face-marker.opening { width: 13px; height: 13px; border: 2px solid var(--accent); border-radius: 1px; background: rgba(255, 255, 255, .75); }
+.face-marker.opening.major { width: 15px; height: 15px; }
+.face-marker.opening.crossing { width: 18px; height: 18px; border-width: 2.5px; }
+.face-marker.opening.free { border-style: dashed; background: transparent; }
+/* the first corner, already placed */
+.face-marker.opening.corner { width: 10px; height: 10px; background: var(--accent); }
+/* Fixtures: the icon of the fixture a click will place, on a small plate. */
+.face-marker.fixture {
+  width: 30px; height: 30px; padding: 3px; display: grid; place-items: center;
+  border: 1.5px solid var(--accent); border-radius: 7px; background: rgba(255, 255, 255, .92); color: #1741a6;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, .25);
+}
+.face-marker.fixture[hidden] { display: none; }
+.face-marker.fixture svg { width: 100%; height: 100%; display: block; }
+.face-marker.fixture.major { box-shadow: 0 0 0 2px rgba(37, 99, 235, .25), 0 1px 5px rgba(15, 23, 42, .25); }
+.face-marker.fixture.crossing { box-shadow: 0 0 0 3.5px rgba(37, 99, 235, .35), 0 1px 5px rgba(15, 23, 42, .25); }
+.face-marker.fixture.free { border-style: dashed; }
+/* not allowed here: in an opening, or in the band along the wall's edges and around openings */
+.face-marker.fixture.blocked { border-color: #c62828; color: #c62828; background: rgba(255, 235, 235, .92); box-shadow: none; }
+.face-marker.fixture.blocked::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 2.5px; margin: -1.25px 0 0 -18px;
+  background: #c62828; transform: rotate(-45deg); border-radius: 2px;
+}
+/* on the fixture's standard mounting height (the guide line has caught the cursor) */
+.face-marker.fixture.standard:not(.blocked) { border-color: #0b8f6a; color: #0b6b50; box-shadow: 0 0 0 3px rgba(11, 143, 106, .3), 0 1px 5px rgba(15, 23, 42, .25); }
+/* the tag at the start of the standard-height guide line */
+.face-guide-label {
+  position: absolute; transform: translate(6px, -120%); padding: 1px 6px; border-radius: 4px; white-space: nowrap; pointer-events: none;
+  background: rgba(255, 255, 255, .92); border: 1px solid #0b8f6a; color: #0b6b50; font-size: 11px; font-weight: 600; line-height: 15px;
+}
+.face-guide-label[hidden] { display: none; }
+.face-guide-label.on { background: #0b8f6a; color: #fff; }
+
+/* ---------- refused by the rules: red instead of the accent ---------- */
+/* the second corner of an opening the rules would refuse (the preview rectangle is red too) */
+.face-marker.opening.blocked { border-color: #c62828; background: rgba(255, 235, 235, .85); }
+.length-label.refused { background: #c62828; border-color: #c62828; color: #fff; }

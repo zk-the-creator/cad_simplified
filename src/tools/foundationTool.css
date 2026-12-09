@@ -1,0 +1,28 @@
+/* The Foundation Tool's own overlays (imported by foundationTool.ts): its right-click menu.
+   The cursor dot, the green boxes and the face markers are the Wall Tool's (style.css, tool-overlays.css). */
+
+/* Right-click menu at the cursor: "Place walls along perimeter", "Create foundation from walls". It sits on the
+   overlay layer (which lets the pointer through), so it takes the pointer back itself. */
+.tool-menu {
+  position: absolute; z-index: 30; min-width: 200px; padding: 5px; display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 1px solid var(--line, #d6dae1); border-radius: 10px; box-shadow: 0 6px 20px rgba(15, 23, 42, .18);
+  pointer-events: auto;
+}
+.tool-menu[hidden] { display: none; }
+.tool-menu-item {
+  display: block; width: 100%; padding: 7px 10px; text-align: left; white-space: nowrap;
+  background: none; border: 0; border-radius: 7px; font: inherit; font-size: 13px; color: var(--ink, #1f2937); cursor: pointer;
+}
+.tool-menu-item:hover, .tool-menu-item:focus-visible { background: #e8eefc; color: var(--accent, #2563eb); outline: none; }
+
+/* ---------- the toolbar button ---------- */
+/* Access & Penetrations (Alt): the button shows the scissors in place of its slab, with the "Alt" mark on its corner
+   (the same as the Wall Tool's modes, tool-overlays.css). */
+body.foundation-mode-access .tool[data-tool="foundation"] > svg { display: none; }
+body.foundation-mode-access .tool[data-tool="foundation"]::after {
+  content: "Alt"; position: absolute; right: -5px; bottom: -5px; padding: 0 3px; border-radius: 4px;
+  background: #fff; border: 1px solid #1741a6; color: #1741a6; font-size: 8px; font-weight: 700; line-height: 11px; letter-spacing: .02em;
+}
+
+/* Closing the footprint here would be refused: the side's label gives the reason instead of the length, wrapped. */
+.length-label.footprint-reason { white-space: normal; width: max-content; max-width: 240px; text-align: center; line-height: 1.3; }

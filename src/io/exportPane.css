@@ -1,0 +1,19 @@
+/* The export pane (exportPane.ts): two choices side by side, each a preview picture with its name and a line of text. */
+#export-pane { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(15, 23, 42, .35); }
+#export-pane .export-box { width: min(660px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 16px 18px; background: #fff; }
+#export-pane h2 { margin: 0 0 4px; font-size: 16px; }
+#export-pane .export-note { margin: 0 0 12px; color: #3e4c59; font-size: 12px; font-style: italic; }
+#export-pane .export-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+#export-pane .export-choice {
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; text-align: left;
+  background: #fff; border: 1.5px solid #d6dae1; border-radius: 10px; cursor: pointer; font: inherit;
+}
+#export-pane .export-choice:hover { border-color: var(--accent, #2563eb); }
+#export-pane .export-choice[aria-checked="true"] { border-color: var(--accent, #2563eb); background: #f4f7fe; box-shadow: 0 0 0 3px rgba(37, 99, 235, .25); }
+#export-pane .export-choice img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: #f2f3f5; border: 1px solid #e4e7eb; }
+#export-pane .export-choice-label { font-size: 13px; font-weight: 700; color: #1f2933; }
+#export-pane .export-choice[aria-checked="true"] .export-choice-label { color: var(--accent, #2563eb); }
+#export-pane .export-choice-text { font-size: 11px; color: #52606d; line-height: 1.35; }
+#export-pane .export-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+#export-pane .export-buttons button { padding: 6px 14px; border-radius: 7px; border: 1.5px solid #b8c0ca; background: #fff; font-weight: 600; font: inherit; font-weight: 600; }
+#export-pane .export-buttons .export-go { background: var(--accent, #2563eb); border-color: #1741a6; color: #fff; }
